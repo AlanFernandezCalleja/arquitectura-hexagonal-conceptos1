@@ -1,5 +1,4 @@
-import { User } from "../../domain/User";
-import { UserRepository } from "../../domain/UserRepository";
+import {UserRepository,User} from '@domain/models';
 
 export class UserGetAll {
   constructor(private repository: UserRepository) {}

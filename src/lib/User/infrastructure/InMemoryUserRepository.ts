@@ -1,6 +1,4 @@
-import { User } from "../domain/User";
-import { UserId } from "../domain/UserId";
-import { UserRepository } from "../domain/UserRepository";
+import {UserRepository, User, UserId} from "@domain/models";
 
 export class InMemoryUserRepository implements UserRepository {
   private users: User[] = [];
@@ -23,6 +21,8 @@ export class InMemoryUserRepository implements UserRepository {
   }
 
   async delete(id: UserId): Promise<void> {
+    console.log('ID a eliminar:', id.value);
+    console.log('Usuarios antes:', this.users.map(u => u.id.value));
     this.users = this.users.filter((user) => user.id.value !== id.value);
   }
 }

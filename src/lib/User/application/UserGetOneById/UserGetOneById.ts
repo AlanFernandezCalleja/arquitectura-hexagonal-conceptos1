@@ -1,7 +1,4 @@
-import { User } from "../../domain/User";
-import { UserId } from "../../domain/UserId";
-import { UserNotFoundError } from "../../domain/UserNotFoundError";
-import { UserRepository } from "../../domain/UserRepository";
+import {UserRepository,User, UserId, UserNotFoundError} from '@domain/models'
 
 export class UserGetOneById {
   constructor(private repository: UserRepository) {}

@@ -1,5 +1,4 @@
-import { UserId } from "../../domain/UserId";
-import { UserRepository } from "../../domain/UserRepository";
+import {UserRepository,UserId} from '@domain/models'
 
 export class UserDelete {
   constructor(private repository: UserRepository) {}

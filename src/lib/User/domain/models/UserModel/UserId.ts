@@ -3,7 +3,7 @@ export class UserId {
 
   constructor(value: string) {
     this.value = value;
-    this.ensureIsValid();
+    // this.ensureIsValid();
   }
 
   private ensureIsValid() {

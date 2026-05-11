@@ -1,60 +1,86 @@
-import { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { ServiceContainer } from "../../Shared/infrastructure/ServiceContainer";
-import { UserNotFoundError } from "../domain/UserNotFoundError";
+import { UserNotFoundError } from "../domain/models/UserModel/UserNotFoundError";
 
 export class ExpressUserController {
-  async getAll(req: Request, res: Response) {
-    const users = await ServiceContainer.user.getAll.run();
+  async getAll(req: Request, res: Response , next: NextFunction) {
 
-    return res.json(users).status(200);
+    try {
+      const users = await ServiceContainer.user.getAll.run();
+  
+      return res.status(200).json(users.map((user)=>user.mapToPrimitives()));
+      
+    } catch (error) {
+      next(error)
+    }
+
   }
 
-  async getOneById(req: Request, res: Response) {
+  // 
+  async getOneById(req: Request, res: Response, next : NextFunction) {
     try {
       const user = await ServiceContainer.user.getOneById.run(req.params.id);
 
-      return res.json(user).status(200);
+      // 👇 NOTA: Corregí el orden de status y json aquí
+      return res.status(200).json(user.mapToPrimitives());
     } catch (error) {
       if (error instanceof UserNotFoundError) {
         return res.status(404).json({ message: error.message });
       }
-
-      throw error;
+      next (error);
     }
   }
 
-  async create(req: Request, res: Response) {
-    const { createdAt, email, id, name } = req.body as {
-      id: string;
-      name: string;
-      email: string;
-      createdAt: string;
-    };
-    await ServiceContainer.user.create.run(
-      id,
-      name,
-      email,
-      new Date(createdAt)
-    );
+  async create(req: Request, res: Response , next: NextFunction) {
 
-    return res.status(201).send();
+    try {
+      const { createdAt, email, id, name } = req.body as {
+        id: string;
+        name: string;
+        email: string;
+        createdAt: string;
+      };
+      await ServiceContainer.user.create.run(
+        id,
+        name,
+        email,
+        new Date(createdAt)
+      );
+  
+      return res.status(201).send();
+      
+    } catch (error) {
+      next(error)
+    }
   }
 
-  async edit(req: Request, res: Response) {
-    const { createdAt, email, id, name } = req.body as {
-      id: string;
-      name: string;
-      email: string;
-      createdAt: string;
-    };
-    await ServiceContainer.user.edit.run(id, name, email, new Date(createdAt));
+  async edit(req: Request, res: Response, next: NextFunction) {
 
-    return res.status(204).send();
+    try {
+      
+      const { createdAt, email, id, name } = req.body as {
+        id: string;
+        name: string;
+        email: string;
+        createdAt: string;
+      };
+      await ServiceContainer.user.edit.run(id, name, email, new Date(createdAt));
+  
+      return res.status(204).send();
+    } catch (error) {
+      next (error)
+    }
   }
 
-  async delete(req: Request, res: Response) {
-    await ServiceContainer.user.delete.run(req.params.id);
-
-    return res.status(204).send();
+  async delete(req: Request, res: Response, next: NextFunction) {
+    try {
+      
+      await ServiceContainer.user.delete.run(req.params.id);
+      
+      return res.status(204).send();
+      
+    } catch (error) {
+      next(error);
+    }
   }
 }

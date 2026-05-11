@@ -1,9 +1,4 @@
-import { User } from "../../domain/User";
-import { UserCreatedAt } from "../../domain/UserCreatedAt";
-import { UserEmail } from "../../domain/UserEmail";
-import { UserId } from "../../domain/UserId";
-import { UserName } from "../../domain/UserName";
-import { UserRepository } from "../../domain/UserRepository";
+import { User, UserRepository,UserId, UserName, UserEmail, UserCreatedAt } from '@domain/models';
 
 export class UserCreate {
   constructor(private repository: UserRepository) {}
